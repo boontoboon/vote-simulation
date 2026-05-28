@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f0f4f8;
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  .ballot-stamp {
+    @apply absolute inset-0 flex items-center justify-center pointer-events-none z-10;
+  }
+  .stamp-mark {
+    @apply text-red-600 font-black text-5xl opacity-0;
+    text-shadow: 0 0 0 rgba(220,38,38,0.4);
+  }
+  .stamp-mark.stamped {
+    @apply animate-stamp opacity-100;
+  }
+  .candidate-row {
+    @apply relative flex items-stretch border-b border-gray-300 cursor-pointer transition-colors;
+  }
+  .candidate-row:hover {
+    @apply bg-blue-50;
+  }
+  .candidate-row.voted {
+    @apply bg-red-50;
+  }
+}
+
+/* 투표용지 테두리 점선 */
+.ballot-perforate {
+  border: 2px dashed #6b7280;
+  border-radius: 4px;
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
